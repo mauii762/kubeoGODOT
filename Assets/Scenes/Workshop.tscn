@@ -1,0 +1,67 @@
+[gd_scene load_steps=13 format=3 uid="uid://bmkx3u6lvymgn"]
+
+[ext_resource type="Script" uid="uid://b68f6igfqckfh" path="res://Scripts/Workshop/Gizmo/Gizmo3D.cs" id="1_33bj2"]
+[ext_resource type="Script" uid="uid://cwijv008dnihw" path="res://Scripts/Workshop/Workshop.cs" id="1_r16oc"]
+[ext_resource type="PackedScene" uid="uid://bko8v7q48u740" path="res://Assets/Prefabs/Gizmo2D.tscn" id="2_lch4y"]
+[ext_resource type="Script" uid="uid://wyka8genuj75" path="res://Scripts/Workshop/Camera/MainCamera.cs" id="2_s0sxy"]
+[ext_resource type="PackedScene" uid="uid://c32jko5ajkcp4" path="res://Assets/Prefabs/Datamodels/Game.tscn" id="3_p0e1x"]
+[ext_resource type="PackedScene" uid="uid://m2peawwtgrft" path="res://Assets/Prefabs/workshop_interface.tscn" id="4_fo6vk"]
+[ext_resource type="Script" uid="uid://c07w057eo18u3" path="res://Scripts/Workshop/Managers/HistoryManager.cs" id="6_r16oc"]
+[ext_resource type="Script" uid="uid://c6bp45rq6wtva" path="res://Scripts/Workshop/Managers/PlaytestManager.cs" id="7_4vnjn"]
+[ext_resource type="PackedScene" uid="uid://4nhq4mqnhte6" path="res://Assets/Prefabs/LoadingPrefab.tscn" id="8_7og13"]
+[ext_resource type="Texture2D" uid="uid://82dirlsn5jub" path="res://Assets/Icons/Pause.svg" id="8_72p2e"]
+[ext_resource type="Texture2D" uid="uid://b8vy8kfs6naln" path="res://Assets/Icons/Play.svg" id="9_xcj2f"]
+[ext_resource type="Script" uid="uid://dokw3ualwasub" path="res://Scripts/Workshop/Managers/CodeEditorManager.cs" id="11_xcj2f"]
+
+[node name="Workshop" type="Node" node_paths=PackedStringArray("TempConfirmationDialog")]
+script = ExtResource("1_r16oc")
+TempConfirmationDialog = NodePath("Windows/ConfirmationDialog")
+
+[node name="Gizmo" type="Node3D" parent="." node_paths=PackedStringArray("translationMessage")]
+script = ExtResource("1_33bj2")
+translationMessage = NodePath("../Interface/Bottom/Panel/TranslationMessage")
+Mode = 1
+Opacity = 1.0
+SelectionBoxColor = Color(0, 0, 0, 1)
+
+[node name="Camera3D" type="Camera3D" parent="."]
+physics_interpolation_mode = 2
+near = 0.1
+script = ExtResource("2_s0sxy")
+
+[node name="Game" parent="." instance=ExtResource("3_p0e1x")]
+
+[node name="Interface" parent="." instance=ExtResource("4_fo6vk")]
+
+[node name="HistoryManager" type="Node" parent="."]
+script = ExtResource("6_r16oc")
+
+[node name="PlaytestManager" type="Node" parent="."]
+script = ExtResource("7_4vnjn")
+Stop = ExtResource("8_72p2e")
+Play = ExtResource("9_xcj2f")
+
+[node name="Loading" parent="." instance=ExtResource("8_7og13")]
+
+[node name="Windows" type="Node" parent="."]
+
+[node name="ConfirmationDialog" type="ConfirmationDialog" parent="Windows"]
+oversampling_override = 1.0
+title = "Alert!"
+initial_position = 2
+size = Vector2i(468, 106)
+always_on_top = true
+force_native = true
+dialog_text = "Are you sure you want to exit the workshop? Any unsaved 
+progress will be lost!"
+dialog_hide_on_ok = false
+dialog_close_on_escape = false
+dialog_autowrap = true
+
+[node name="CodeEditorManager" type="Node" parent="."]
+script = ExtResource("11_xcj2f")
+
+[node name="Gizmo2D" parent="." instance=ExtResource("2_lch4y")]
+visible = false
+
+[editable path="Interface"]

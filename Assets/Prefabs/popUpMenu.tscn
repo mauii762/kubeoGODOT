@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://5u44555bev0"]
+
+[ext_resource type="FontFile" uid="uid://byyouw3coq5rq" path="res://Assets/Fonts/Montserrat-SemiBold.ttf" id="1_iwwru"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k4gty"]
+bg_color = Color(0.14901961, 0.14901961, 0.14901961, 1)
+border_color = Color(0.107479796, 0.107479714, 0.10747973, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o12f3"]
+bg_color = Color(0.27022207, 0.27022186, 0.2702219, 1)
+border_color = Color(0.107479796, 0.107479714, 0.10747973, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oblfu"]
+bg_color = Color(0.18000498, 0.18000485, 0.18000485, 1)
+border_width_top = 1
+border_color = Color(0.26657522, 0.2665752, 0.2665752, 1)
+
+[node name="Insert" type="PopupMenu"]
+oversampling_override = 1.0
+size = Vector2i(230, 500)
+visible = true
+theme_override_constants/v_separation = 6
+theme_override_constants/item_start_padding = 14
+theme_override_fonts/font = ExtResource("1_iwwru")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/panel = SubResource("StyleBoxFlat_k4gty")
+theme_override_styles/hover = SubResource("StyleBoxFlat_o12f3")
+theme_override_styles/separator = SubResource("StyleBoxFlat_oblfu")
+allow_search = false

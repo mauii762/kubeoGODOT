@@ -1,0 +1,75 @@
+[gd_scene load_steps=15 format=3 uid="uid://c32jko5ajkcp4"]
+
+[ext_resource type="Script" uid="uid://cktx8n7l2xfpc" path="res://Scripts/Common/Datamodels/Game.cs" id="1_tguwq"]
+[ext_resource type="Script" uid="uid://bf68ianxkx46q" path="res://Scripts/Common/Datamodels/Workspace.cs" id="2_13foc"]
+[ext_resource type="Script" uid="uid://r0yqdmh7lh4u" path="res://Scripts/Common/Datamodels/Environment.cs" id="4_2m60o"]
+[ext_resource type="Sky" uid="uid://dylaufkhp4v73" path="res://Assets/Shaders/OpenGLSky.tres" id="4_vuw2n"]
+[ext_resource type="Sky" uid="uid://cpn74rr5mhtfc" path="res://Assets/Shaders/OpenGLSkyNight.tres" id="5_kwidg"]
+[ext_resource type="Sky" uid="uid://b473olwms8fnf" path="res://Assets/Shaders/VulkanSky.tres" id="5_vuw2n"]
+[ext_resource type="Sky" uid="uid://3egat6o25wso" path="res://Assets/Shaders/VulkanSkyNight.tres" id="7_w6o8e"]
+[ext_resource type="Script" uid="uid://b0yk0uvphtf4h" path="res://Scripts/Common/Datamodels/Players.cs" id="8_kwidg"]
+[ext_resource type="Script" uid="uid://byxbs46kwlbe8" path="res://Scripts/Common/Datamodels/PlayerGui.cs" id="9_052q7"]
+[ext_resource type="Script" uid="uid://curftw64ualu6" path="res://Scripts/Common/Datamodels/Scripts.cs" id="9_cup1d"]
+[ext_resource type="Script" uid="uid://b4ee1exoo1ki2" path="res://Scripts/Common/Datamodels/LocalScripts.cs" id="10_qm0ls"]
+[ext_resource type="Script" uid="uid://bae3wc7o0ffu5" path="res://Scripts/Common/ScriptsManager.cs" id="11_qm0ls"]
+[ext_resource type="Script" uid="uid://qcmcccmpnmxn" path="res://Scripts/Common/Datamodels/MessagingService.cs" id="12_e84hc"]
+
+[sub_resource type="Environment" id="Environment_pu23i"]
+background_mode = 2
+sky = ExtResource("5_vuw2n")
+ambient_light_source = 2
+ambient_light_color = Color(0.45098, 0.333333, 0.309804, 1)
+ambient_light_energy = 0.5
+tonemap_mode = 2
+glow_enabled = true
+glow_bloom = 0.2
+fog_light_color = Color(1, 1, 1, 1)
+
+[node name="Game" type="Node3D" node_paths=PackedStringArray("workspace", "players")]
+script = ExtResource("1_tguwq")
+workspace = NodePath("Workspace")
+players = NodePath("Players")
+
+[node name="Workspace" type="Node3D" parent="."]
+script = ExtResource("2_13foc")
+
+[node name="Environment" type="Node3D" parent="." node_paths=PackedStringArray("GodotEnvironment")]
+script = ExtResource("4_2m60o")
+GodotEnvironment = NodePath("WorldEnvironment")
+OpenGLSky = ExtResource("4_vuw2n")
+OpenGLSkyNight = ExtResource("5_kwidg")
+VulkanSky = ExtResource("5_vuw2n")
+VulkanSkyNight = ExtResource("7_w6o8e")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment"]
+environment = SubResource("Environment_pu23i")
+
+[node name="Players" type="Node3D" parent="."]
+script = ExtResource("8_kwidg")
+
+[node name="SharedStorage" type="Node3D" parent="."]
+
+[node name="PlayerGui" type="Node3D" parent="." node_paths=PackedStringArray("Holder")]
+script = ExtResource("9_052q7")
+Holder = NodePath("Holder")
+
+[node name="Holder" type="Control" parent="PlayerGui"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Scripts" type="Node3D" parent="."]
+script = ExtResource("9_cup1d")
+
+[node name="LocalScripts" type="Node3D" parent="."]
+script = ExtResource("10_qm0ls")
+
+[node name="MessagingService" type="Node3D" parent="."]
+script = ExtResource("12_e84hc")
+
+[node name="ScriptsManager" type="Node" parent="."]
+script = ExtResource("11_qm0ls")

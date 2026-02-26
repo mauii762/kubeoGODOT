@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3 uid="uid://bb6sddcexyiu8"]
+
+[ext_resource type="Script" uid="uid://di2hp4slbpl5p" path="res://Scripts/Common/Datamodels/Box.cs" id="1_rvpu4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nkcfk"]
+resource_local_to_scene = true
+bg_color = Color(0.105882354, 0.105882354, 0.105882354, 1)
+
+[node name="Box" type="Node3D" node_paths=PackedStringArray("Instance")]
+script = ExtResource("1_rvpu4")
+Instance = NodePath("Panel")
+
+[node name="Panel" type="Panel" parent="."]
+custom_minimum_size = Vector2(20, 20)
+anchors_preset = -1
+anchor_left = 0.483
+anchor_top = 0.469
+anchor_right = 0.517
+anchor_bottom = 0.531
+offset_left = -0.41601563
+offset_top = 0.08798218
+offset_right = 0.4159546
+offset_bottom = -0.088012695
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_nkcfk")

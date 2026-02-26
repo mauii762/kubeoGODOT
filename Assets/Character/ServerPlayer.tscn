@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://mrotissn83ck"]
+
+[ext_resource type="Script" uid="uid://bakaqhs63d6d3" path="res://Scripts/Common/Datamodels/Player.cs" id="1_aaxqk"]
+
+[node name="ServerPlayer" type="Node3D"]
+script = ExtResource("1_aaxqk")

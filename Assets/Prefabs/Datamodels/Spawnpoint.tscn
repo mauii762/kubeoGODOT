@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://c1jfdulyqfs7i"]
+
+[ext_resource type="Script" uid="uid://cgqolipbxfq1w" path="res://Scripts/Common/Datamodels/Spawnpoint.cs" id="1_bsgrk"]
+[ext_resource type="Texture2D" uid="uid://djij6176vduai" path="res://Assets/Icons/Spawn.png" id="2_bsgrk"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ir4wa"]
+
+[node name="Spawnpoint" type="Node3D" node_paths=PackedStringArray("rigidBody3D")]
+script = ExtResource("1_bsgrk")
+rigidBody3D = NodePath("Spawnpoint")
+
+[node name="Spawnpoint" type="RigidBody3D" parent="."]
+sleeping = true
+can_sleep = false
+freeze = true
+
+[node name="Sprite3D" type="Sprite3D" parent="Spawnpoint"]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
+pixel_size = 0.0005
+billboard = 1
+double_sided = false
+texture = ExtResource("2_bsgrk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Spawnpoint"]
+shape = SubResource("BoxShape3D_ir4wa")

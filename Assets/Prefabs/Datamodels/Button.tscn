@@ -1,0 +1,37 @@
+[gd_scene load_steps=4 format=3 uid="uid://bnotnta5afl6x"]
+
+[ext_resource type="Script" uid="uid://kmtw7ihtofnr" path="res://Scripts/Common/Datamodels/Button.cs" id="1_7fomb"]
+[ext_resource type="FontFile" uid="uid://c6o378txurwss" path="res://Assets/Fonts/Montserrat-Medium.ttf" id="1_q3tud"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7fomb"]
+resource_local_to_scene = true
+bg_color = Color(0.10747976, 0.10747973, 0.10747977, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="Button" type="Node3D" node_paths=PackedStringArray("Instance")]
+script = ExtResource("1_7fomb")
+Instance = NodePath("Button")
+
+[node name="Button" type="Button" parent="."]
+anchors_preset = -1
+anchor_left = 0.44487846
+anchor_top = 0.47530866
+anchor_right = 0.55512154
+anchor_bottom = 0.52469134
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_focus_color = Color(0.95, 0.95, 0.95, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+theme_override_fonts/font = ExtResource("1_q3tud")
+theme_override_styles/normal = SubResource("StyleBoxFlat_7fomb")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_7fomb")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7fomb")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_7fomb")
+theme_override_styles/focus = SubResource("StyleBoxFlat_7fomb")
+text = "Button"
+metadata/_edit_use_anchors_ = true

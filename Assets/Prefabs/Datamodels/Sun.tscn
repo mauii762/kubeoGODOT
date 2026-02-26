@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3 uid="uid://cddrxgnmkudvw"]
+
+[ext_resource type="Script" uid="uid://c3qsprvnp2dli" path="res://Scripts/Common/Datamodels/Sun.cs" id="1_frl3p"]
+[ext_resource type="Texture2D" uid="uid://cgungkdcb8ypt" path="res://Assets/Icons/Datamodels/Sun.svg" id="1_ph81n"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ph81n"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_frl3p"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ph81n"]
+
+[node name="Sun" type="Node3D" node_paths=PackedStringArray("directionalLight3D", "rigidBody3D")]
+script = ExtResource("1_frl3p")
+directionalLight3D = NodePath("Sun/DirectionalLight3D")
+rigidBody3D = NodePath("Sun")
+
+[node name="Sun" type="RigidBody3D" parent="."]
+sleeping = true
+can_sleep = false
+freeze = true
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Sun"]
+transform = Transform3D(-0.08660253, -0.043301295, 0.02500001, 0, 0.049999997, 0.086602546, -0.050000023, 0.074999996, -0.043301262, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Sprite3D" type="Sprite3D" parent="Sun"]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
+billboard = 1
+double_sided = false
+texture_filter = 4
+texture = ExtResource("1_ph81n")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Sun"]
+visible = false
+mesh = SubResource("BoxMesh_ph81n")
+surface_material_override/0 = SubResource("StandardMaterial3D_frl3p")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sun"]
+shape = SubResource("BoxShape3D_ph81n")

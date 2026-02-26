@@ -1,0 +1,65 @@
+[gd_scene load_steps=5 format=3 uid="uid://cmplpjvmeciva"]
+
+[ext_resource type="Script" uid="uid://b71pok8fb1vd3" path="res://Scripts/Workshop/Properties/PropertyItem.cs" id="1_blnmf"]
+[ext_resource type="FontFile" uid="uid://c6o378txurwss" path="res://Assets/Fonts/Montserrat-Medium.ttf" id="2_0g6av"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t7u7r"]
+bg_color = Color(0.07058824, 0.07058824, 0.07058824, 0.7490196)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jfai3"]
+bg_color = Color(0.07058824, 0.07058824, 0.07058824, 0.7490196)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="Control" type="Control" node_paths=PackedStringArray("PropertyTitle", "FloatInput")]
+custom_minimum_size = Vector2(196, 26)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_blnmf")
+PropertyTitle = NodePath("HBoxContainer/Panel/Label")
+FloatInput = NodePath("HBoxContainer/LineEdit")
+metadata/_edit_use_anchors_ = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="HBoxContainer"]
+custom_minimum_size = Vector2(84, 25)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_t7u7r")
+
+[node name="Label" type="Label" parent="HBoxContainer/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_0g6av")
+theme_override_font_sizes/font_size = 10
+text = "Property"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LineEdit" type="LineEdit" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("2_0g6av")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_jfai3")
+theme_override_styles/read_only = SubResource("StyleBoxFlat_jfai3")
+theme_override_styles/focus = SubResource("StyleBoxFlat_jfai3")
+text = "Value"
+alignment = 1

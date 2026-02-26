@@ -1,0 +1,29 @@
+[gd_scene load_steps=6 format=3 uid="uid://dqh5foiy14lo1"]
+
+[ext_resource type="Script" uid="uid://cx4a0ds5q7s1u" path="res://Scripts/Launch.cs" id="1_ft8c1"]
+[ext_resource type="PackedScene" uid="uid://bmkx3u6lvymgn" path="res://Assets/Scenes/Workshop.tscn" id="2_by3q4"]
+[ext_resource type="PackedScene" uid="uid://bj28q07jpiakx" path="res://Assets/Scenes/GameServer.tscn" id="3_dgdk3"]
+[ext_resource type="PackedScene" uid="uid://rewuxjib08gj" path="res://Assets/Scenes/GameClient.tscn" id="4_spsr0"]
+[ext_resource type="Script" uid="uid://dnq510snrtgqp" path="res://Scripts/MobileLaunch.gd" id="5_hkpo6"]
+
+[node name="Launch" type="Node"]
+script = ExtResource("1_ft8c1")
+WorkshopScene = ExtResource("2_by3q4")
+GameServerScene = ExtResource("3_dgdk3")
+ClientScene = ExtResource("4_spsr0")
+
+[node name="LaunchMobile" type="Node" parent="."]
+script = ExtResource("5_hkpo6")
+ClientScene = ExtResource("4_spsr0")
+
+[node name="Label" type="Label" parent="LaunchMobile"]
+anchors_preset = -1
+anchor_left = 0.07986111
+anchor_top = 0.3441358
+anchor_right = 0.9809028
+anchor_bottom = 0.6558642
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 23
+text = "NOTHING HEWRE"
+metadata/_edit_use_anchors_ = true

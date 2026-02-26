@@ -1,0 +1,9 @@
+[gd_resource type="Sky" load_steps=3 format=3 uid="uid://cpn74rr5mhtfc"]
+
+[ext_resource type="Texture2D" uid="uid://r0n4fnfrjd0t" path="res://Assets/Shaders/AllSkyFree_Sky_CartoonNightSky_Equirect-min.png" id="1_bh7tk"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_pu23i"]
+panorama = ExtResource("1_bh7tk")
+
+[resource]
+sky_material = SubResource("PanoramaSkyMaterial_pu23i")

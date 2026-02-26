@@ -1,0 +1,42 @@
+[gd_scene load_steps=6 format=3 uid="uid://ne6ldf5jltew"]
+
+[ext_resource type="Script" uid="uid://bom3yt7f6hx0c" path="res://Scripts/Common/Datamodels/PointLight.cs" id="1_26v06"]
+[ext_resource type="Texture2D" uid="uid://rptcor02o1yy" path="res://Assets/Icons/Datamodels/Environment.svg" id="2_26v06"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ph81n"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_frl3p"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ph81n"]
+
+[node name="PointLight" type="Node3D" node_paths=PackedStringArray("spotLight3D", "CollisionShape3D", "icon", "rigidBody3D")]
+script = ExtResource("1_26v06")
+spotLight3D = NodePath("PointLight/SpotLight3D")
+CollisionShape3D = NodePath("PointLight/CollisionShape3D")
+icon = NodePath("PointLight/Sprite3D")
+rigidBody3D = NodePath("PointLight")
+
+[node name="PointLight" type="RigidBody3D" parent="."]
+sleeping = true
+can_sleep = false
+freeze = true
+
+[node name="Sprite3D" type="Sprite3D" parent="PointLight"]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
+billboard = 1
+double_sided = false
+texture_filter = 4
+texture = ExtResource("2_26v06")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PointLight"]
+visible = false
+mesh = SubResource("BoxMesh_ph81n")
+surface_material_override/0 = SubResource("StandardMaterial3D_frl3p")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PointLight"]
+shape = SubResource("BoxShape3D_ph81n")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="PointLight"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+light_energy = 3.0
+distance_fade_enabled = true

@@ -1,0 +1,103 @@
+[gd_scene load_steps=14 format=3 uid="uid://duwkjahbcc2r4"]
+
+[ext_resource type="Script" uid="uid://dp0u8qffj2on0" path="res://Scripts/Workshop/Properties/PropertyGroup.cs" id="1_msqjo"]
+[ext_resource type="FontFile" uid="uid://c6o378txurwss" path="res://Assets/Fonts/Montserrat-Medium.ttf" id="1_t7u7r"]
+[ext_resource type="PackedScene" uid="uid://p8n2jb1n3dey" path="res://Assets/Prefabs/PropertyTypes/string.tscn" id="2_jfai3"]
+[ext_resource type="PackedScene" uid="uid://c4jue7v6kfvd5" path="res://Assets/Prefabs/PropertyTypes/bool.tscn" id="3_pthub"]
+[ext_resource type="PackedScene" uid="uid://bspn0xhi6vkw5" path="res://Assets/Prefabs/PropertyTypes/color.tscn" id="4_f7333"]
+[ext_resource type="PackedScene" uid="uid://2vgffbs4v8p1" path="res://Assets/Prefabs/PropertyTypes/vector3.tscn" id="5_ik4mt"]
+[ext_resource type="PackedScene" uid="uid://cmplpjvmeciva" path="res://Assets/Prefabs/PropertyTypes/float.tscn" id="6_umhfa"]
+[ext_resource type="Texture2D" uid="uid://dileg4cqw7dke" path="res://Assets/Icons/CircleArrow.svg" id="7_0i56u"]
+[ext_resource type="PackedScene" uid="uid://bapl8xue5dtes" path="res://Assets/Prefabs/PropertyTypes/options.tscn" id="7_1e7cy"]
+[ext_resource type="PackedScene" uid="uid://bv343u5visfin" path="res://Assets/Prefabs/PropertyTypes/vector2.tscn" id="8_0e557"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x1bw6"]
+bg_color = Color(0.070164785, 0.070164785, 0.070164785, 0.75000006)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0i56u"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_umhfa"]
+texture = ExtResource("7_0i56u")
+
+[node name="PropertyGroup" type="VBoxContainer" node_paths=PackedStringArray("Holder", "GroupTitle")]
+custom_minimum_size = Vector2(196, 18)
+anchors_preset = -1
+anchor_top = 0.0030864198
+anchor_right = 0.1701389
+anchor_bottom = 0.03549383
+offset_top = -2.0
+offset_bottom = -2.0
+size_flags_horizontal = 3
+script = ExtResource("1_msqjo")
+StringProperty = ExtResource("2_jfai3")
+BoolProperty = ExtResource("3_pthub")
+ColorProperty = ExtResource("4_f7333")
+Vector3Property = ExtResource("5_ik4mt")
+FloatProperty = ExtResource("6_umhfa")
+OptionsProperty = ExtResource("7_1e7cy")
+Vector2Property = ExtResource("8_0e557")
+Holder = NodePath("PropertiesHolder")
+GroupTitle = NodePath("Control/Panel/Label")
+metadata/_edit_use_anchors_ = true
+
+[node name="Control" type="Control" parent="."]
+custom_minimum_size = Vector2(196, 17)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="Panel" type="Panel" parent="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_x1bw6")
+
+[node name="Label" type="Label" parent="Control/Panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.13265306
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_t7u7r")
+theme_override_font_sizes/font_size = 10
+text = "Property Group"
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Button" type="Button" parent="Control"]
+layout_mode = 0
+anchor_left = 0.05102041
+anchor_top = 0.1764706
+anchor_right = 0.10714286
+anchor_bottom = 0.8235294
+mouse_force_pass_scroll_events = false
+theme_override_styles/normal = SubResource("StyleBoxEmpty_0i56u")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_0i56u")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_0i56u")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_0i56u")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_0i56u")
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="Control/Button"]
+custom_minimum_size = Vector2(11, 11)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(5.595, 5.68)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_umhfa")
+metadata/_edit_use_anchors_ = true
+
+[node name="PropertiesHolder" type="VBoxContainer" parent="."]
+layout_mode = 2

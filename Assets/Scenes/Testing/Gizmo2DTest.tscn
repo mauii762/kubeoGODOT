@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://bjcrv1bly47t4"]
+
+[ext_resource type="PackedScene" uid="uid://bko8v7q48u740" path="res://Assets/Prefabs/Gizmo2D.tscn" id="2_53dtw"]
+[ext_resource type="PackedScene" uid="uid://bb6sddcexyiu8" path="res://Assets/Prefabs/Datamodels/Box.tscn" id="3_53dtw"]
+
+[node name="Gizmo2dTest" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Gizmo2D" parent="." node_paths=PackedStringArray("SelectedInstance") instance=ExtResource("2_53dtw")]
+visible = false
+z_index = 0
+layout_mode = 1
+SelectedInstance = NodePath("../Box")
+
+[node name="Box" parent="." instance=ExtResource("3_53dtw")]

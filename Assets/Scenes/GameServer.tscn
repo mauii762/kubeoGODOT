@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3 uid="uid://bj28q07jpiakx"]
+
+[ext_resource type="Script" uid="uid://cancoxbpqwyed" path="res://Scripts/Server/GameServer.cs" id="1_kh878"]
+[ext_resource type="PackedScene" uid="uid://dvwr80g5ke51r" path="res://Assets/Character/KubeoCharacterRedone.tscn" id="2_g0w72"]
+[ext_resource type="Script" uid="uid://em75p0rjsvqe" path="res://Assets/Scenes/Testing/MatchmakingManager.cs" id="3_g0w72"]
+[ext_resource type="PackedScene" uid="uid://c32jko5ajkcp4" path="res://Assets/Prefabs/Datamodels/Game.tscn" id="4_g0w72"]
+
+[node name="Root" type="Node"]
+script = ExtResource("1_kh878")
+ServerPlayer = ExtResource("2_g0w72")
+
+[node name="ExistenceTick" type="Timer" parent="."]
+wait_time = 10.0
+autostart = true
+
+[node name="MatchmakingManager" type="Node" parent="."]
+script = ExtResource("3_g0w72")
+
+[node name="Game" parent="." instance=ExtResource("4_g0w72")]
+
+[editable path="Game"]

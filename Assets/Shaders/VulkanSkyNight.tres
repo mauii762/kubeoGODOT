@@ -1,0 +1,6 @@
+[gd_resource type="Sky" load_steps=2 format=3 uid="uid://3egat6o25wso"]
+
+[ext_resource type="Material" uid="uid://m80rmki4fbox" path="res://Assets/Shaders/night_sky.tres" id="1_kgf5c"]
+
+[resource]
+sky_material = ExtResource("1_kgf5c")

@@ -1,0 +1,23 @@
+;
+; © 2024-present https://github.com/cengiz-pz
+;
+
+[config]
+name="DeeplinkPlugin"
+binary="DeeplinkPlugin.a"
+
+initialization="deeplink_plugin_init"
+deinitialization="deeplink_plugin_deinit"
+
+[dependencies]
+linked=[]
+embedded=[]
+system=[]
+
+capabilities=[]
+
+files=[]
+
+linker_flags=[]
+
+[plist]

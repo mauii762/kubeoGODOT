@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://dkr6a8qwad5pp"]
+
+[ext_resource type="Script" uid="uid://dq8okqkhv7nqt" path="res://Scripts/Common/Datamodels/ImageLabel.cs" id="1_u83xd"]
+[ext_resource type="Texture2D" uid="uid://dhc84jd0vax30" path="res://Assets/Icons/DefaultImageLabel.png" id="2_u83xd"]
+
+[node name="ImageLabel" type="Node3D" node_paths=PackedStringArray("Instance")]
+script = ExtResource("1_u83xd")
+Instance = NodePath("TextureRect")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+anchors_preset = -1
+anchor_left = 0.078125
+anchor_top = 0.06481481
+anchor_right = 0.112847224
+anchor_bottom = 0.12654321
+texture = ExtResource("2_u83xd")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true

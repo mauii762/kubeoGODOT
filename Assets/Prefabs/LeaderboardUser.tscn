@@ -1,0 +1,49 @@
+[gd_scene load_steps=7 format=3 uid="uid://bd4557rls6p78"]
+
+[ext_resource type="Texture2D" uid="uid://dxwjako6j70jw" path="res://Assets/Icons/LeaderboardUser.svg" id="1_8tujy"]
+[ext_resource type="Script" uid="uid://dhl6f84ipward" path="res://Scripts/Client/LeaderboardItem.cs" id="2_0xefp"]
+[ext_resource type="FontFile" uid="uid://byyouw3coq5rq" path="res://Assets/Fonts/Montserrat-SemiBold.ttf" id="2_o6kch"]
+[ext_resource type="Texture2D" uid="uid://cly5offecmqr6" path="res://Assets/Icons/Badges/Admin.svg" id="3_0xefp"]
+[ext_resource type="Texture2D" uid="uid://csfdxkw8on1uu" path="res://Assets/Icons/Badges/zeus lite/baby zeus.svg" id="4_mtnqe"]
+[ext_resource type="Texture2D" uid="uid://bm436i0h08xt4" path="res://Assets/Icons/Badges/Zeus.svg" id="5_n3xfm"]
+
+[node name="TextureRect" type="TextureRect" node_paths=PackedStringArray("BadgesContainer", "Username")]
+custom_minimum_size = Vector2(197, 0)
+texture = ExtResource("1_8tujy")
+expand_mode = 5
+script = ExtResource("2_0xefp")
+BadgesContainer = NodePath("HBoxContainer2/Control/BadgesContainer")
+Username = NodePath("HBoxContainer2/Username")
+IsAdminTex = ExtResource("3_0xefp")
+IsBabyZeusTex = ExtResource("4_mtnqe")
+IsZeusTex = ExtResource("5_n3xfm")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 5.0
+offset_right = 196.0
+offset_bottom = 34.0
+
+[node name="Username" type="Label" parent="HBoxContainer2"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_o6kch")
+theme_override_font_sizes/font_size = 13
+text = "Uni"
+metadata/_edit_use_anchors_ = true
+
+[node name="Control" type="Control" parent="HBoxContainer2"]
+custom_minimum_size = Vector2(52.915, 0)
+layout_mode = 2
+
+[node name="BadgesContainer" type="HBoxContainer" parent="HBoxContainer2/Control"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.060342073
+anchor_top = 0.2801724
+anchor_right = 2.9859207
+anchor_bottom = 0.79741395
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -1
+metadata/_edit_use_anchors_ = true

@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://c45cm74ilbrao"]
+
+[ext_resource type="Script" uid="uid://bnlil3ynwaew7" path="res://Scripts/Common/Datamodels/Part.cs" id="1_n73il"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n73il"]
+
+[node name="Part" type="Node3D" node_paths=PackedStringArray("collisionShape3D", "rigidBody3D")]
+script = ExtResource("1_n73il")
+collisionShape3D = NodePath("Part/CollisionShape3D")
+rigidBody3D = NodePath("Part")
+
+[node name="Part" type="RigidBody3D" parent="."]
+freeze = true
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4080
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Part"]
+shape = SubResource("BoxShape3D_n73il")

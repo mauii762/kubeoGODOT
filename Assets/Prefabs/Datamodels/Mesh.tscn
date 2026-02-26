@@ -1,0 +1,29 @@
+[gd_scene load_steps=6 format=3 uid="uid://dereggpn5t17d"]
+
+[ext_resource type="Script" uid="uid://5oss6dp02smk" path="res://Scripts/Common/Datamodels/Mesh.cs" id="1_7y0hy"]
+[ext_resource type="Script" uid="uid://uyiwqiyv0a0i" path="res://Scripts/Client/Managers/obj_parser.gd" id="2_xidab"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ekii3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7y0hy"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7y0hy"]
+
+[node name="Mesh" type="Node3D" node_paths=PackedStringArray("ObjParser", "meshInstance3D", "rigidBody3D")]
+script = ExtResource("1_7y0hy")
+ObjParser = NodePath("Node")
+meshInstance3D = NodePath("RigidBody3D/MeshInstance3D")
+rigidBody3D = NodePath("RigidBody3D")
+
+[node name="RigidBody3D" type="RigidBody3D" parent="."]
+freeze = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D"]
+mesh = SubResource("BoxMesh_ekii3")
+surface_material_override/0 = SubResource("StandardMaterial3D_7y0hy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D"]
+shape = SubResource("BoxShape3D_7y0hy")
+
+[node name="Node" type="Node" parent="."]
+script = ExtResource("2_xidab")

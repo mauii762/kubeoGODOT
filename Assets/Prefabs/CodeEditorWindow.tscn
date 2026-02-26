@@ -1,0 +1,52 @@
+[gd_scene load_steps=6 format=3 uid="uid://dlsjis1u386vq"]
+
+[ext_resource type="Script" uid="uid://cl81teo3vrkog" path="res://Scripts/Workshop/CodeEditor.cs" id="1_hulpu"]
+[ext_resource type="FontFile" uid="uid://bvdjxxcdtbhli" path="res://Assets/Fonts/JetBrainsMono-Medium.ttf" id="1_rel4y"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_luwun"]
+bg_color = Color(0.07016479, 0.07016479, 0.07016479, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ubjn8"]
+bg_color = Color(0.12225217, 0.12225228, 0.12225217, 1)
+
+[sub_resource type="CodeHighlighter" id="CodeHighlighter_lrlq1"]
+resource_local_to_scene = true
+number_color = Color(0.92156863, 0.5803922, 0.2, 1)
+symbol_color = Color(1, 1, 1, 1)
+function_color = Color(0.4, 0.6392157, 0.8117647, 1)
+member_variable_color = Color(1, 1, 1, 1)
+
+[node name="CodeEditorWindow" type="Window"]
+disable_3d = true
+oversampling_override = 1.0
+title = "MyScript.lua - Kubeo Script Editor"
+initial_position = 1
+size = Vector2i(600, 300)
+extend_to_title = true
+keep_title_visible = true
+
+[node name="CodeEdit" type="CodeEdit" parent="." node_paths=PackedStringArray("Parent")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/selection_color = Color(0.18000486, 0.1800049, 0.1800048, 1)
+theme_override_fonts/font = ExtResource("1_rel4y")
+theme_override_styles/normal = SubResource("StyleBoxFlat_luwun")
+theme_override_styles/focus = SubResource("StyleBoxFlat_luwun")
+theme_override_styles/read_only = SubResource("StyleBoxFlat_luwun")
+theme_override_styles/completion = SubResource("StyleBoxFlat_luwun")
+theme_override_styles/panel = SubResource("StyleBoxFlat_ubjn8")
+placeholder_text = "print(\"Hello world!\")"
+emoji_menu_enabled = false
+middle_mouse_paste_enabled = false
+minimap_draw = true
+syntax_highlighter = SubResource("CodeHighlighter_lrlq1")
+highlight_all_occurrences = true
+draw_tabs = true
+line_folding = true
+gutters_draw_line_numbers = true
+auto_brace_completion_enabled = true
+script = ExtResource("1_hulpu")
+Parent = NodePath("..")

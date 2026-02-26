@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://d2pqdlfja1rvc"]
+
+[ext_resource type="Script" uid="uid://dxxae6b2mswqt" path="res://Scripts/Server/Managers/MatchmakingManager.cs" id="1_n6gav"]
+
+[node name="Matchmaker" type="Node"]
+process_mode = 3
+script = ExtResource("1_n6gav")

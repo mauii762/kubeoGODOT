@@ -1,0 +1,43 @@
+[gd_scene load_steps=4 format=3 uid="uid://dmr0fcamx7t56"]
+
+[ext_resource type="Script" uid="uid://bwnll074v3ecd" path="res://addons/virtual_joystick/virtual_joystick.gd" id="1_8x4dy"]
+[ext_resource type="Texture2D" uid="uid://clgbp3l0dsa4k" path="res://Assets/Icons/JoystickBg.svg" id="2_ettsy"]
+[ext_resource type="Texture2D" uid="uid://d2nsgqy7beost" path="res://Assets/Icons/Joystick.svg" id="3_0bity"]
+
+[node name="Virtual Joystick" type="Control"]
+layout_mode = 3
+anchor_top = 0.52469134
+anchor_right = 0.26041666
+anchor_bottom = 0.9876543
+grow_vertical = 0
+script = ExtResource("1_8x4dy")
+metadata/_edit_use_anchors_ = true
+
+[node name="Base" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(163.5, 163.5)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2275
+anchor_top = 0.2275
+anchor_right = 0.7725
+anchor_bottom = 0.7725
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(100, 100)
+mouse_force_pass_scroll_events = false
+texture = ExtResource("2_ettsy")
+metadata/_edit_use_anchors_ = true
+
+[node name="Tip" type="TextureRect" parent="Base"]
+custom_minimum_size = Vector2(147, 147)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.050458714
+anchor_top = 0.050458714
+anchor_right = 0.9495413
+anchor_bottom = 0.9495413
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(50, 50)
+texture = ExtResource("3_0bity")
+metadata/_edit_use_anchors_ = true

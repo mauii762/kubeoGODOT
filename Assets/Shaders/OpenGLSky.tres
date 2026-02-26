@@ -1,0 +1,9 @@
+[gd_resource type="Sky" load_steps=3 format=3 uid="uid://dylaufkhp4v73"]
+
+[ext_resource type="Texture2D" uid="uid://bdiqu1hmcc2qg" path="res://Assets/Shaders/AllSkyFree_Sky_ClearBlueSky_Equirect-min.png" id="1_vjqo4"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_uyofi"]
+panorama = ExtResource("1_vjqo4")
+
+[resource]
+sky_material = SubResource("PanoramaSkyMaterial_uyofi")

@@ -1,0 +1,61 @@
+[gd_resource type="ShaderMaterial" load_steps=11 format=3 uid="uid://c8s7b4ad3xnc6"]
+
+[ext_resource type="Shader" uid="uid://dccgudhndur8n" path="res://Assets/Shaders/stylized_sky.gdshader" id="1_cwehi"]
+[ext_resource type="Texture2D" uid="uid://bywc38xw8ym2n" path="res://Assets/Shaders/shooting_star_sampler.png" id="2_7i8in"]
+
+[sub_resource type="Gradient" id="Gradient_uyofi"]
+offsets = PackedFloat32Array(0.48, 0.6)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bx8pw"]
+gradient = SubResource("Gradient_uyofi")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Curve" id="Curve_dnnxr"]
+_data = [Vector2(0, 0), 0.0, 10.0, 0, 1, Vector2(0.1, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.8), -0.222, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_uvmln"]
+texture_mode = 1
+curve = SubResource("Curve_dnnxr")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ibgus"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_guhpw"]
+noise = SubResource("FastNoiseLite_ibgus")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_he400"]
+noise_type = 3
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_8l5xs"]
+noise = SubResource("FastNoiseLite_he400")
+seamless = true
+
+[resource]
+shader = ExtResource("1_cwehi")
+shader_parameter/isMobile = false
+shader_parameter/cloud_shape_sampler = SubResource("NoiseTexture2D_guhpw")
+shader_parameter/cloud_noise_sampler = SubResource("NoiseTexture2D_guhpw")
+shader_parameter/cloud_curves = SubResource("CurveTexture_uvmln")
+shader_parameter/clouds_samples = 16
+shader_parameter/shadow_sample = 4
+shader_parameter/clouds_density = 0.40000000596048
+shader_parameter/clouds_scale = 1.0
+shader_parameter/clouds_smoothness = 0.02999999932944
+shader_parameter/clouds_light_color = Color(1, 1, 1, 1)
+shader_parameter/clouds_shadow_intensity = 2.2000000327826403
+shader_parameter/high_clouds_sampler = SubResource("NoiseTexture2D_8l5xs")
+shader_parameter/high_clouds_density = 0.0
+shader_parameter/top_color = Color(9.62615e-06, 0.35472557, 0.87803227, 1)
+shader_parameter/bottom_color = Color(0, 0.32941177, 0.96862745, 1)
+shader_parameter/sun_scatter = Color(0.29803923, 0.29803923, 0.29803923, 1)
+shader_parameter/astro_tint = Color(0.90588236, 0.7882353, 0.627451, 1)
+shader_parameter/astro_sampler = SubResource("GradientTexture2D_bx8pw")
+shader_parameter/astro_scale = 9.0000001341108
+shader_parameter/astro_intensity = 3.0
+shader_parameter/stars_intensity = 0.20000000298024
+shader_parameter/shooting_stars_intensity = 0.0
+shader_parameter/shooting_star_sampler = ExtResource("2_7i8in")
+shader_parameter/shooting_star_tint = Color(0, 0, 0, 1)

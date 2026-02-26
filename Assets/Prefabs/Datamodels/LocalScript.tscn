@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://cdrdhaghj6mm6"]
+
+[ext_resource type="Script" uid="uid://do6537ctkgl1h" path="res://Scripts/Common/Datamodels/LocalScript.cs" id="1_knm4a"]
+
+[node name="LocalScript" type="Node3D"]
+script = ExtResource("1_knm4a")
